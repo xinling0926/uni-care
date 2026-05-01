@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(gh auth *)",
+      "Bash(git --version)",
+      "Read(//Users/zhangcaili/.ssh/**)",
+      "Bash(ssh -T git@github.com)",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(d.get\\('html_url'\\) or d.get\\('errors'\\) or d.get\\('message'\\)\\)\")",
+      "Bash(git init *)",
+      "Bash(git checkout *)",
+      "Bash(git config *)",
+      "Bash(git add *)"
+    ]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 /Users/zhangcaili/www/uni-care/.claude/update_report.py",
+            "timeout": 15,
+            "statusMessage": "更新測試報告..."
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap');
+
+@layer base {
+  body {
+    @apply antialiased text-gray-900;
+    font-family: 'Noto Sans TC', system-ui, sans-serif;
+    background-color: #F0EDE8;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-white rounded-3xl p-5 shadow-sm;
+  }
+  .card-flat {
+    @apply bg-white rounded-3xl p-5;
+  }
+
+  .btn-primary {
+    @apply active:scale-[0.97] text-white font-semibold
+           px-4 py-3 rounded-2xl transition-all duration-150 disabled:opacity-40
+           disabled:cursor-not-allowed disabled:active:scale-100;
+    background-color: #2D4B7E;
+  }
+  .btn-primary:hover { background-color: #243F6A; }
+
+  .btn-secondary {
+    @apply bg-gray-100 hover:bg-gray-200 active:scale-[0.97] text-gray-700 font-semibold
+           px-4 py-3 rounded-2xl transition-all duration-150;
+  }
+  .btn-ghost {
+    @apply hover:bg-white/20 active:scale-[0.97] text-gray-500 font-medium
+           px-3 py-2 rounded-xl transition-all duration-150;
+  }
+
+  .input {
+    @apply border-0 rounded-2xl px-4 py-3 w-full bg-gray-100
+           focus:outline-none focus:ring-2 focus:bg-white
+           text-sm transition-all duration-150 placeholder:text-gray-400;
+    --tw-ring-color: #2D4B7E33;
+  }
+  .label {
+    @apply text-sm font-semibold text-gray-500 mb-2 block;
+  }
+
+  .chip {
+    @apply text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full;
+  }
+  .chip-coral  { background-color: #E8735A1A; color: #E8735A; }
+  .chip-navy   { background-color: #2D4B7E1A; color: #2D4B7E; }
+  .chip-amber  { @apply bg-amber-50  text-amber-600; }
+  .chip-rose   { @apply bg-rose-50   text-rose-500; }
+  .chip-green  { @apply bg-green-50  text-green-600; }
+
+  .badge-high   { @apply bg-red-100   text-red-600   text-xs font-semibold px-2.5 py-0.5 rounded-full; }
+  .badge-medium { @apply bg-amber-100 text-amber-600 text-xs font-semibold px-2.5 py-0.5 rounded-full; }
+  .badge-low    { @apply bg-green-100 text-green-600 text-xs font-semibold px-2.5 py-0.5 rounded-full; }
+
+  .skeleton { @apply bg-gray-100 rounded-2xl animate-pulse; }
+}

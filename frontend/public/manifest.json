@@ -1,0 +1,13 @@
+{
+  "name": "Uni-Care 有你照護",
+  "short_name": "Uni-Care",
+  "description": "智慧家庭長照系統",
+  "start_url": "/dashboard",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#4f8ef7",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
