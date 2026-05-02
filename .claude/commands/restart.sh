@@ -6,16 +6,17 @@ pkill -f "uvicorn app.main:app" 2>/dev/null && echo "Backend stopped" || echo "B
 pkill -f "next dev"             2>/dev/null && echo "Frontend stopped" || echo "Frontend was not running"
 sleep 1
 
+PROJECT_ROOT="${CLAUDE_PROJECT_DIR:-$(cd "$(dirname "$0")/../.." && pwd)}"
+
 echo ""
 echo "=== Starting backend ==="
-cd "$(dirname "$0")/backend"
-PATH="/Users/zhangcaili/Library/Python/3.9/bin:$PATH" \
-  uvicorn app.main:app --reload --port 8000 > /tmp/unicare_backend.log 2>&1 &
+cd "$PROJECT_ROOT/backend"
+uvicorn app.main:app --reload --port 8000 > /tmp/unicare_backend.log 2>&1 &
 echo "Backend PID: $!"
 
 echo ""
 echo "=== Starting frontend ==="
-cd "$(dirname "$0")/frontend"
+cd "$PROJECT_ROOT/frontend"
 npm run dev > /tmp/unicare_frontend.log 2>&1 &
 echo "Frontend PID: $!"
 

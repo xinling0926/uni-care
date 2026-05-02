@@ -5,35 +5,35 @@ Execute the following steps in order:
 ## 1. 確認環境變數
 Check that backend `.env` and frontend `.env.local` exist:
 ```bash
-ls /Users/zhangcaili/www/uni-care/backend/.env
-ls /Users/zhangcaili/www/uni-care/frontend/.env.local
+ls "$CLAUDE_PROJECT_DIR/backend/.env"
+ls "$CLAUDE_PROJECT_DIR/frontend/.env.local"
 ```
 If either is missing, copy from the `.env.example` and fill in the values before continuing.
 
 ## 2. 安裝後端依賴
 ```bash
-cd /Users/zhangcaili/www/uni-care/backend && pip install -r requirements.txt
+cd "$CLAUDE_PROJECT_DIR/backend" && pip install -r requirements.txt
 ```
 
 ## 3. 執行資料庫 Migration
 ```bash
-cd /Users/zhangcaili/www/uni-care/backend && psql $DATABASE_URL -f migrations/001_initial.sql
+cd "$CLAUDE_PROJECT_DIR/backend" && psql $DATABASE_URL -f migrations/001_initial.sql
 ```
 
 ## 4. 啟動後端（背景執行）
 ```bash
-cd /Users/zhangcaili/www/uni-care/backend && uvicorn app.main:app --reload --port 8000
+cd "$CLAUDE_PROJECT_DIR/backend" && uvicorn app.main:app --reload --port 8000
 ```
 API 文件：http://localhost:8000/docs
 
 ## 5. 安裝前端依賴
 ```bash
-cd /Users/zhangcaili/www/uni-care/frontend && npm install
+cd "$CLAUDE_PROJECT_DIR/frontend" && npm install
 ```
 
 ## 6. 啟動前端
 ```bash
-cd /Users/zhangcaili/www/uni-care/frontend && npm run dev
+cd "$CLAUDE_PROJECT_DIR/frontend" && npm run dev
 ```
 前端：http://localhost:3000
 

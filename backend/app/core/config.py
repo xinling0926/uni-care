@@ -1,5 +1,9 @@
+from pathlib import Path
 from pydantic_settings import BaseSettings
 from functools import lru_cache
+
+
+BACKEND_ROOT = Path(__file__).resolve().parents[2]
 
 
 class Settings(BaseSettings):
@@ -24,7 +28,8 @@ class Settings(BaseSettings):
     ocr_warning_threshold: int = 900
 
     class Config:
-        env_file = "/Users/zhangcaili/www/uni-care/backend/.env"
+        env_file = str(BACKEND_ROOT / ".env")
+        env_file_encoding = "utf-8"
 
 
 @lru_cache

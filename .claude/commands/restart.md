@@ -11,13 +11,15 @@ sleep 1
 
 ## 2. 啟動後端（背景執行）
 ```bash
-cd /Users/zhangcaili/www/uni-care/backend && PATH="/Users/zhangcaili/Library/Python/3.9/bin:$PATH" uvicorn app.main:app --reload --port 8000
+cd "$CLAUDE_PROJECT_DIR/backend" && uvicorn app.main:app --reload --port 8000
 ```
 API 文件：http://localhost:8000/docs
 
+> 若 `uvicorn` 不在 PATH 中，請先啟用 venv（如 `source .venv/bin/activate`）或安裝為使用者套件。
+
 ## 3. 啟動前端（背景執行）
 ```bash
-cd /Users/zhangcaili/www/uni-care/frontend && npm run dev
+cd "$CLAUDE_PROJECT_DIR/frontend" && npm run dev
 ```
 前端：http://localhost:3000
 

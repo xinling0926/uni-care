@@ -8,8 +8,9 @@ import sys
 import os
 from pathlib import Path
 
+PROJECT_ROOT = Path(os.environ.get("CLAUDE_PROJECT_DIR") or Path(__file__).resolve().parent.parent)
 STAGING = Path("/tmp/unicare_new_issues.json")
-REPORT  = Path("/Users/zhangcaili/www/uni-care/docs/測試報告.docx")
+REPORT  = PROJECT_ROOT / "docs" / "測試報告.docx"
 
 def main():
     if not STAGING.exists():
