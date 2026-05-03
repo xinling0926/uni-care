@@ -10,7 +10,7 @@ class AlertOut(BaseModel):
     type: str
     severity: str
     message: str
-    metadata: Optional[dict[str, Any]]
+    extra: Optional[dict[str, Any]] = None
     is_read: bool
     triggered_at: datetime
 
